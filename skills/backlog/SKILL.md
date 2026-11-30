@@ -2,7 +2,6 @@
 name: backlog
 description: Read, work and keep the deferred-work items of a Git repo in docs/backlog/, one file for each item. Use on "backlog", "check backlog", "what's on my backlog", "work the backlog", "add to backlog", "clean up backlog", or when a review or a task found real problems that nobody fixes now. Owns the item format and the lifecycle.
 argument-hint: "[slug | --all]"
-allowed-tools: Read, Edit, Write, Bash, Grep, Glob, Skill, AskUserQuestion
 ---
 
 # Backlog

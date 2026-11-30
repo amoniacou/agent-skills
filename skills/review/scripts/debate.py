@@ -311,9 +311,9 @@ def find_pane_labels(author: str) -> list[str]:
     if result.returncode != 0:
         raise DebateError(describe_failure(command, result))
     labels = parse_json_output(command, result).get("labels") or {}
-    if not all(key in labels for key in PANE_LABELS):
+    if "herdr.space" not in labels:
         return []
-    return [option for key in PANE_LABELS for option in ("--label", f"{key}={labels[key]}")]
+    return [option for key in PANE_LABELS if key in labels for option in ("--label", f"{key}={labels[key]}")]
 
 
 def start_reviewer(agent: str, author: str, root: str, directory: str) -> tuple[str, str, bool]:

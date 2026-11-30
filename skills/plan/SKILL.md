@@ -1,7 +1,6 @@
 ---
 name: plan
 description: Write an implementation plan to docs/plans/. Use on "make a plan", "create a plan", "plan this feature", "write a plan", or when the user wants the steps written down before coding.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, AskUserQuestion, EnterPlanMode
 ---
 
 # Plan

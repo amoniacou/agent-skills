@@ -2,7 +2,6 @@
 name: review
 description: Review the uncommitted diff, or a plan, in herdr with two reviewers in sequence, claude and codex. For each reviewer - a debate, approval of the findings by the user, the fix, and a fix check by the same reviewer
 argument-hint: "[diff | plan <file>] [claude | codex] | codex-rules | templates"
-allowed-tools: Bash(python3:*), Bash(hc:*), Read, Edit, Write, Glob, Grep, AskUserQuestion, Skill
 ---
 
 # Review

@@ -2,7 +2,6 @@
 name: complete-plan
 description: Keep only the title, Goal and Decisions of a finished plan or WBS document in docs/plans/completed/
 argument-hint: "[plan file] [--force]"
-allowed-tools: Bash(python3:*), AskUserQuestion
 ---
 
 # Complete a plan

@@ -1,7 +1,6 @@
 ---
 name: setup-review
 description: Prepare /amoniac:review in herdr - install the two reviewer templates of herdr-core, and let codex send its notice from its sandbox
-allowed-tools: Bash(python3:*), Read, Edit, Write, AskUserQuestion, Skill
 ---
 
 # Set up the review debate

@@ -28,6 +28,8 @@ if name == "hc" and args[0] == "get":
     if args[1].startswith("review-"):
         sys.exit(3)
     labels = {} if (fake / "hc.no-labels").exists() else {"herdr.space": "sp1", "herdr.tab": "tb1"}
+    if (fake / "hc.space-only").exists():
+        labels = {"herdr.space": "sp1"}
     print(json.dumps({"address": args[1], "state": "live", "labels": labels}))
     sys.exit(0)
 if name == "hc" and args[0] == "run":
@@ -115,9 +117,9 @@ with tempfile.TemporaryDirectory() as base:
             text = pathlib.Path(shipped_templates, name).read_text()
             write_file(installed_templates, name, text if state == "same" else text + "old line\n")
 
-    def reset_fakes(rules=(), taken=(), finished=(), fail=False, pane_misses=0, get_error=False, no_labels=False, not_sent=False, templates=None):
+    def reset_fakes(rules=(), taken=(), finished=(), fail=False, pane_misses=0, get_error=False, no_labels=False, space_only=False, not_sent=False, templates=None):
         install_templates(templates or {"claude": "same", "codex": "same"})
-        for name in ("calls.jsonl", "hc.taken", "hc.finished", "hc.fail", "hc.get-error", "hc.no-labels", "hc.not-sent", "herdr-app.misses"):
+        for name in ("calls.jsonl", "hc.taken", "hc.finished", "hc.fail", "hc.get-error", "hc.no-labels", "hc.space-only", "hc.not-sent", "herdr-app.misses"):
             path = os.path.join(fake_dir, name)
             if os.path.exists(path):
                 os.remove(path)
@@ -133,6 +135,8 @@ with tempfile.TemporaryDirectory() as base:
             write_file(fake_dir, "hc.get-error", "")
         if no_labels:
             write_file(fake_dir, "hc.no-labels", "")
+        if space_only:
+            write_file(fake_dir, "hc.space-only", "")
         if not_sent:
             write_file(fake_dir, "hc.not-sent", "")
         write_file(codex_home, "rules/default.rules", "\n".join(rules) + "\n")
@@ -367,14 +371,22 @@ with tempfile.TemporaryDirectory() as base:
     started = find_call(read_calls(), "hc", "run")
     check("finished reviewer with the same name: name is reused", started[started.index("--name") + 1], "review-claude-t7")
 
+    reset_fakes(space_only=True)
+    result = run(["start", "diff", "claude"], herdr_env)
+    find_new_directories("t7")
+    calls = read_calls()
+    started = find_call(calls, "hc", "run")
+    check("author with only a space label: reviewer in the space of the author", (started.count("--label"), "herdr.space=sp1" in started), (1, True))
+    check("author with only a space label: no herdr-app call", [call for call in calls if call[0] == "herdr-app"], [])
+
     reset_fakes(pane_misses=2, no_labels=True)
     result = run(["start", "diff", "claude"], herdr_env)
     find_new_directories("t7")
     calls = read_calls()
     keeps = [call for call in calls if call[:3] == ["herdr-app", "do", "terminal.keep"]]
     started = find_call(calls, "hc", "run")
-    check("author without tab labels: no labels for the reviewer", "--label" in started, False)
-    check("author without tab labels: pane to the right", keeps[-1], ["herdr-app", "do", "terminal.keep", "--terminal", "t99", "--place", "right"])
+    check("author without herdr labels: no labels for the reviewer", "--label" in started, False)
+    check("author without herdr labels: pane to the right", keeps[-1], ["herdr-app", "do", "terminal.keep", "--terminal", "t99", "--place", "right"])
     check("pane not known yet: exit 0", result.returncode, 0)
     check("pane not known yet: shown on the third try", len(keeps), 3)
     check("pane not known yet: no warning", "did not show its pane" in result.stderr, False)

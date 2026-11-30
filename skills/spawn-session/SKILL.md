@@ -2,7 +2,6 @@
 name: spawn-session
 description: Hand off a task to a new, independent `claude` or `codex` session in a new herdr terminal, tmux window or kitty tab — not a background subagent. Activates on "spawn a new session for this", "hand this off to a new session", "start a separate session for this job", "delegate this to a new terminal session", "run this in a separate/parallel session", "spin up a session for this slice", or when the user is slicing a larger job into pieces to hand off one at a time.
 argument-hint: "[task description]"
-allowed-tools: Bash, AskUserQuestion, ListAgents
 ---
 
 # Spawn a Task in a Separate Session

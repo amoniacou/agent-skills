@@ -1,7 +1,6 @@
 ---
 name: review-plan
 description: Review an implementation plan with the full cycle of amoniac:review - two reviewers, the debate, approval by the user, the fix of the plan and a fix check. Checks that the Definition of Done proves the intent, that the decisions agree with the code, that no trap is missing, that the scope is correct, and that new names are correct. Use on "review plan", "check the plan", "critique this plan", or after amoniac:plan.
-allowed-tools: Read, Glob, Grep, Bash, AskUserQuestion, Edit, Skill
 ---
 
 # Plan Review

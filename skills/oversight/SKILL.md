@@ -2,7 +2,6 @@
 name: oversight
 description: Set the scope, the Definition of Done and the iterations of an epic that needs many plans, before somebody plans an iteration. Use on "let's scope this epic", "start an oversight session", "oversight session for X", "break this epic into iterations", "how should we chunk this epic", or when the user decides how to group tickets into parts of work before a plan for any of them.
 argument-hint: "[epic or scope description]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, AskUserQuestion
 ---
 
 # Oversight: scope, Definition of Done and iterations
