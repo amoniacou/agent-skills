@@ -184,6 +184,7 @@ The Definition of Done contains the test approach. Do not ask a separate questio
 - [ ] all tests pass: `<command from Step 0>`
 - [ ] the linter passes: `<project linter>`
 - [ ] README.md and CLAUDE.md show the new behavior or patterns, if they changed
+- [ ] `/amoniac:review` of the diff is done, and the approved findings are fixed
 - After all boxes: run `/amoniac:complete-plan`. It keeps the title, Goal and Decisions in `docs/plans/completed/`. The user deletes the plan with `! rm`.
 
 ## Post-Completion
@@ -209,6 +210,11 @@ The Definition of Done contains the test approach. Do not ask a separate questio
   - Find the names of the same kind next to it in the code, and use the same pattern.
   - Check the name against the `amoniac:naming` rules.
   - If two names are possible, give both and ask the user.
+- **Give the source of each fact.** A decision or a trap can use the behavior of a tool, a library, an API, a service or a config format that this repository does not own. Give the source next to the fact:
+  - a documentation link, with the section;
+  - or a location in code: a `vendor/` path, a `go doc` symbol, a file in the repository.
+
+  Read the source before you write the fact. Do not write a fact from memory. If you cannot find a source, write "not checked" and ask the user.
 - **Give file and function names only when they are important:** in **Traps**, or in a decision about a specific location. Do not use them as a to-do list.
 - **Do not tell the history of the plan.** Do not refer to line numbers in old plans. If the plan reverses an earlier decision, write one line about it in **Decisions**.
 - **Draw the flow.** If the change modifies a flow, a sequence, a state machine or a structure, draw a small text diagram. Use boxes and arrows. Do not use mermaid, because the user reads plans in the terminal. For a change to an existing flow, show "before" and "after". Use a table for data in rows and columns: options and their advantages, inputs and results, a mapping. The text tells why. The text does not tell again what the diagram shows.
@@ -228,6 +234,8 @@ Do the check and do not show it. Tell the user only what you corrected.
 7. The migration work agrees with the **Deployed** line: no migration if not deployed; a migration and rollback steps if in production.
 8. Each sentence obeys the STE rules. Read each sentence again. Divide or write again a sentence that is too long, uses the passive voice, or uses an unclear or a different term.
 9. The plan has no code, except the permitted example and signatures. The plan has no text that is there only to look complete. If the plan is longer than approximately 150 lines, recommend two or more plans. Do not only make it shorter.
+
+10. Each fact about a tool, a library, an API, a service or a config format that this repository does not own has a source. You read that source, and it says what the plan says.
 
 The reviewer of `/amoniac:review-plan` checks the same items. Thus, a good self-check usually gives a short review.
 

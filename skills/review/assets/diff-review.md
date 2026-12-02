@@ -10,6 +10,7 @@ Examine only the changed lines. Use the code around them only to understand the 
 2. **Tests.** Does new logic have tests? Does each test make a real assertion? Report a mock of the code under test, or a test that passes in all conditions.
 3. **Simplicity.** Report state, flags, phases, abstractions or options that the change adds when a simpler approach also works. Give the simple approach. The author decides.
 4. **Names.** Report a new name that breaks the naming rules, or that uses a different pattern than the names next to it.
+5. **Fit.** Report a test that the change makes weaker when the behaviour did not change. For example: fewer assertions, a larger tolerance, an expected value copied from the current output, a skipped or deleted test. Report code with a branch only for test values. Report a new test that checks internals, not behaviour, only to kill a mutant.
 
 ## What not to report
 

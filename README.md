@@ -57,7 +57,7 @@ The prompt carries the rules, so a reviewer that cannot load skills still gets t
 `/amoniac:review-plan` finds the plan and runs the same cycle on it.
 
 - Each reviewer starts from a herdr-core template in `~/.config/herdr-core/templates/`: `amoniac-review-claude` or `amoniac-review-codex`.
-- The reviewer writes each answer to a file. It can write only in `$XDG_RUNTIME_DIR/amoniac/reviews`: `claude` through `Edit(...)` in `--allowedTools` (with `Read`, `Glob`, `Grep`, `hc send` and `git diff`), `codex` through a read-only permission profile with that one writable folder.
+- The reviewer writes each answer to a file. It can write only in `$XDG_RUNTIME_DIR/amoniac/reviews`: `claude` through `Edit(...)` in `--allowedTools` (with `Read`, `Glob`, `Grep`, `hc send`, `git diff`, `WebFetch`, `WebSearch`, `firecrawl scrape`, `firecrawl search` and the claude.ai Firecrawl MCP server), `codex` through a read-only permission profile with that one writable folder, network for commands and `web_search="live"`. The web access lets the plan reviewer open the source of each fact in the plan.
 - Then it sends the notice `review-N done` with `hc send`.
 - Both run with no permission prompts: `claude` with `--permission-mode dontAsk`, `codex` with `approval_policy=never`. A forbidden action is refused, not asked.
 - The prompt and the answers are in `$XDG_RUNTIME_DIR/amoniac/reviews/<author>/<debate>/`, not in the repository.

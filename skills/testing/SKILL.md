@@ -1,7 +1,7 @@
 ---
 name: testing
 description: Rules for writing tests - which level to test at, when a mock is allowed, isolation, waiting, structure and fixtures. Load it yourself, without being asked, before writing or changing tests.
-when_to_use: Before creating or editing a test file (*_test.go, *_spec.rb, test_*.py, *.test.ts), a test suite or helper, fixtures, or CI steps that run tests. Before adding a mock, stub, fake or sleep to a test. Also on "write tests", "add a test", "cover this", "mock", "e2e", "integration test".
+when_to_use: Before creating or editing a test file (*_test.go, *_spec.rb, test_*.py, *.test.ts), a test suite or helper, fixtures, or CI steps that run tests. Before adding a mock, stub, fake or sleep to a test. Before you fix a failing test or a mutant that survives. Also on "write tests", "add a test", "cover this", "mock", "e2e", "integration test".
 ---
 
 # Testing
@@ -55,3 +55,18 @@ If you cannot say why the expected value is right, the test proves nothing. Find
 ## 8. No disabled tests
 
 Delete a test that is switched off. Do not comment it out or rename it so the runner skips it (`ATestTokenProcessor`). Git remembers it.
+
+## 9. Do not fit the test to the code, or the code to the test
+
+A failing test tells a fact about the code. Make the code correct, or show that the test is wrong.
+
+- Change an existing test only when the behaviour that it checks changed on purpose. Tell the user which behaviour changed and why.
+- Do not make a test weaker to make it pass:
+  - do not remove an assertion;
+  - do not change `Equal` to `Contains`;
+  - do not make a tolerance larger;
+  - do not copy the current output into the expected value;
+  - do not skip or delete the test.
+- Do not fit the code to the test. Do not add a branch for test values, a check for a test environment or a fixed result.
+- A mutant that survives shows a missing check of behaviour. Add a test through the public entry point. Do not check internals only to kill the mutant.
+- If the mutant does not change behaviour, tell the user. Do not change the test or the code for it.

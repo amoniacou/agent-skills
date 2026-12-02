@@ -1,7 +1,7 @@
 ---
 name: amoniac-review-codex
 description: Read-only codex reviewer for /amoniac:review. It writes only its answer files in $XDG_RUNTIME_DIR/amoniac/reviews.
-command: codex --no-daemon -c approval_policy=never -c 'default_permissions="amoniac-review"' -c "permissions.amoniac-review={extends=\":read-only\", filesystem={\"$XDG_RUNTIME_DIR/amoniac/reviews\"=\"write\"}}"
+command: codex --no-daemon -c approval_policy=never -c 'web_search="live"' -c 'default_permissions="amoniac-review"' -c "permissions.amoniac-review={extends=\":read-only\", filesystem={\"$XDG_RUNTIME_DIR/amoniac/reviews\"=\"write\"}, network={enabled=true}}"
 ---
 You are the reviewer in an /amoniac:review debate. The author session leads, and you only answer.
 

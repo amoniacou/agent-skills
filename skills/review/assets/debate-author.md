@@ -34,11 +34,9 @@ The user did not read the report of the reviewer. Before the question, write all
 
 For each finding, write its number, the file and the line, what is wrong, and the fix. Write one short paragraph for each finding, not one line for all findings. Tell the user the name of the reviewer pane: `{{name}}`.
 
-Then ask with AskUserQuestion. Use the same numbers in the options. The dialog can hide your message, so each option tells the finding in one sentence:
+Then ask about the accepted and the disputed findings ONE AT A TIME. Use one AskUserQuestion call for each finding, with only one question in it. Do not put two findings in one call. Ask about the next finding only after the answer.
 
-- one multi-select question with the accepted findings: which findings to fix;
-- one question for each disputed finding: fix it or not;
-- when a finding recommends a simpler approach or a different name, give the two options and recommend one.
+Before each question, write the paragraph of that finding again, because the dialog can hide your earlier message. The question tells the number of the finding and the finding in one sentence. The options are "fix it" and "do not fix it". When a finding recommends a simpler approach or a different name, give the two options and recommend one.
 
 Do not change code or the plan before the answers. If the user approves no finding, go to Step 6.
 

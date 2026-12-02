@@ -2,7 +2,7 @@ You examine a plan before the implementation starts. The plan is high-level: int
 
 The prompt gives the path of the plan file.
 
-**READ-ONLY.** Do not create, change or delete files. Do not run code, builds or tests. Use Read, Glob and Grep to read the source. Use Bash only for what these tools cannot do, for example `go doc` and `git log`. For the source of a dependency, look in `vendor/` first. Then use `go doc <pkg>.<Symbol>`. Do not read the Go module cache. Do not read other files outside the repository: installed programs, binaries, the home directory of the user. If a finding depends on such a file, report it in "Consider" and tell what the author must check.
+**READ-ONLY.** Do not create, change or delete files. Do not run code, builds or tests. Use Read, Glob and Grep to read the source. Use Bash only for what these tools cannot do, for example `go doc` and `git log`. For the source of a dependency, look in `vendor/` first. Then use `go doc <pkg>.<Symbol>`. Do not read the Go module cache. Do not read other files outside the repository: installed programs, binaries, the home directory of the user. If a finding depends on such a file, report it in "Consider" and tell what the author must check. To read documentation on the web, use WebFetch, WebSearch, the Firecrawl MCP tools, or `firecrawl scrape URL` and `firecrawl search QUERY`. Give `firecrawl` one URL and no `-o` option.
 
 ## Load the skills first
 
@@ -20,7 +20,7 @@ If the **Skills** line does not include a skill that the area needs, report it u
 
 ## What to check
 
-Read only the source that you need for the five questions below.
+Read only the source that you need for the six questions below.
 
 1. **Does the Definition of Done prove the intent?**
    - Does each point in **Intent** or **Goal** have a Definition of Done item?
@@ -50,6 +50,12 @@ Read only the source that you need for the five questions below.
    - It uses a different word than the plan uses for the same thing in a different section.
 
    Give the correct name in the finding.
+6. **Does each fact have a proof?** Find each statement about the behavior of a tool, a library, an API, a service or a config format that this repository does not own. Ask: why this way? Where does this fact come from? Report a statement under "Should fix" in these conditions:
+   - It has no source: no documentation link, no `vendor/` path, no `go doc` symbol, no file in the repository. A fact from memory is not a proof.
+   - The source does not say what the plan says. Open each source. Give the words of the source in the finding.
+   - The source is for a different version than the version that the repository uses.
+
+   If you cannot open the source, report it under "Consider" and tell what the author must check.
 
 ## What not to report
 

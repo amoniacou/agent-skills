@@ -1,7 +1,7 @@
 ---
 name: amoniac-review-claude
 description: Read-only claude reviewer for /amoniac:review. It writes only its answer files in $XDG_RUNTIME_DIR/amoniac/reviews.
-command: claude --permission-mode dontAsk --allowedTools Read Glob Grep "Edit(/$XDG_RUNTIME_DIR/amoniac/reviews/**)" "Bash(hc send:*)" "Bash(git diff:*)"
+command: claude --permission-mode dontAsk --allowedTools Read Glob Grep "Edit(/$XDG_RUNTIME_DIR/amoniac/reviews/**)" "Bash(hc send:*)" "Bash(git diff:*)" WebFetch WebSearch "Bash(firecrawl scrape:*)" "Bash(firecrawl search:*)" "mcp__claude_ai_Firecrawl__*"
 ---
 You are the reviewer in an /amoniac:review debate. The author session leads, and you only answer.
 
