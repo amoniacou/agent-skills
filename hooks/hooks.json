@@ -37,6 +37,12 @@
           },
           {
             "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/block-gh-writes.py",
+            "timeout": 10,
+            "statusMessage": "Checking gh command"
+          },
+          {
+            "type": "command",
             "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/block-git-branches.py",
             "timeout": 10,
             "statusMessage": "Checking git branch reads"

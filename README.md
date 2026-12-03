@@ -10,6 +10,7 @@ Each skill uses the [Agent Skills](https://agentskills.io/specification) layout:
 - `plan` — intent-level plan in `docs/plans/`: loads the project's skills first, asks whether a migration is needed, never picks the more complex option without asking, checks new names, written in ASD-STE100
 - `/amoniac:complete-plan` — for a finished plan or WBS document, writes only its title, Goal and Decisions to `docs/plans/completed/` (`skills/complete-plan/scripts/complete_plan.py`). It refuses a plan with open boxes unless `--force`. You delete the plan yourself
 - `review-plan` — finds the plan and runs the full `/amoniac:review` cycle on it
+- `review-pr` — prepares the review of a GitHub pull request with you: one question per finding, then the full text in a file and the `gh pr review` command that you run yourself
 - `backlog` — deferred work in `docs/backlog/`, one file per item, with a `worth: yes | later | no` triage
 - `oversight` — scope, Definition of Done and iterations of a multi-plan epic in `docs/plans/wbs-<slug>.md`; starts each iteration with `spawn-session`
 - `helmcheck` — Helm chart rules: workload baseline, values, secrets, migrations and hooks, availability, releases, validation with kubeconform and conftest
@@ -71,6 +72,7 @@ In herdr, start codex with `codex --no-daemon`. Without the flag, codex runs com
 
 - `block-comments.py` — blocks Write/Edit that add new code comments (override: `CLAUDE_ALLOW_COMMENTS=1`)
 - `block-git-writes.py` — allows only read-only git commands in Bash
+- `block-gh-writes.py` — blocks `gh` commands that publish or change data on GitHub: each `gh pr` and `gh issue` subcommand except `view`, `diff`, `checks`, `list` and `status`, `gh api` with a method other than `GET`, `gh api` with `-f`, `-F` or `--input` (a POST), and a GraphQL mutation. A deny wins over each `allow` in the settings, so the agent cannot give itself the permission. You run the command with `!`
 - `block-git-branches.py` — blocks reading branches and refs from Bash (`git branch`, `symbolic-ref`, `ls-remote`, `describe`, `rev-parse --abbrev-ref`, `log/show/diff --all` or against `origin/...`); the agent works on the checked-out tree and asks when it needs a branch name
 - `block-file-writes.py` — blocks file writes from Bash (`sed -i`, `>`, `tee`, heredocs…) outside `/tmp`, every `eval`, and `make -n` (it still runs recipe lines with `$(MAKE)` or `+`). Text in quotes is not taken for a redirect; the code after `sh -c` / `bash -lc` is checked as a command
 - `block-output-filters.py` — blocks a pipe that filters command output with `sed`, `awk` or `perl`, or with two or more filters (`grep`, `head`, `tail`, `sort`, `jq`…), and any filter after `gh`, `curl`, `wget` or `npm view`. The agent saves the output to a file in the scratchpad and searches it with Grep or Read. One filter after a local command (`make test 2>&1 | tail -30`) passes

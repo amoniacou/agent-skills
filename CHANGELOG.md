@@ -13,6 +13,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - The diff review reports a test that the change makes weaker, code with a branch only for test values, and a test that checks internals only to kill a mutant.
 - `amoniac:testing`: rule 9, do not fit the test to the code, or the code to the test.
 - `amoniac:plan`: each fact needs a source. The Wrap-up has a box for `/amoniac:review` of the diff before `/amoniac:complete-plan`.
+- `/amoniac:review-pr` prepares the review of a GitHub pull request with the user. The user agrees on each finding and on the full text. The skill gives the `gh pr review` command, and the user runs it.
+- `block-gh-writes.py` blocks the `gh` commands that publish or change data on GitHub: `gh pr` and `gh issue` subcommands other than `view`, `diff`, `checks`, `list` and `status`, `gh api` with a method other than `GET` or with fields, and GraphQL mutations.
 - `block-file-writes.py` blocks `make -n`, `--dry-run`, `--just-print` and `--recon`, because make still runs recipe lines with `$(MAKE)` or a `+` prefix.
 
 ### Changed
