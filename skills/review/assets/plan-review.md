@@ -37,9 +37,10 @@ Read only the source that you need for the six questions below.
    - state that an earlier phase leaves;
    - a test that checks behavior the change modifies.
 
-   Also report a trap in the plan that is not true.
+   Also report a trap in the plan that is not true, or that the code already prevents. Recommend to remove it.
 4. **Is the scope correct?** Report these problems:
    - features or abstractions that nobody asked for;
+   - a Definition of Done item, a trap or a detail of the goal that the request does not need;
    - work that must be a separate change;
    - a contradiction with a decision in a different document, for example an earlier plan or a WBS doc, if the plan does not say that it reverses the decision;
    - migration work that does not agree with the **Deployed** line: a migration, compatibility code or a staged rollout for code that is not deployed, or no migration for code in production;
@@ -61,6 +62,8 @@ Read only the source that you need for the six questions below.
 
 - Missing code, file lists, function signatures, test names or line numbers. The plan leaves them to the implementer.
 - Problems that the compiler, the tests or the linter find during the implementation.
+- A proof or a test for each trap, decision or constraint. The Definition of Done proves the intent. A trap is a warning for the implementer.
+- A test for a mistake that the change cannot make. Before you ask for a new test or a new Definition of Done item, name the mistake that it catches and tell how this change can make it.
 - Wording, formatting and the order of sections. Names are not wording: report them under question 5.
 - Text that is correct but can have different words.
 

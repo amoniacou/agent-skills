@@ -390,6 +390,25 @@ def start(argv: list[str], env: dict[str, str]) -> int:
     return 0 if ready else NOT_READY
 
 
+def print_prompt(argv: list[str], env: dict[str, str]) -> int:
+    parser = argparse.ArgumentParser(prog="debate.py prompt", description="Print the review prompt. Start no reviewer.")
+    parser.add_argument("subject", choices=["diff", "plan"])
+    parser.add_argument("plan_file", nargs="?", metavar="FILE")
+    args = parser.parse_args(argv)
+    root = find_repository_root()
+    if args.subject == "plan":
+        if not args.plan_file:
+            parser.error("plan needs the path of the plan file")
+        prompt = build_plan_prompt(root, args.plan_file)
+    else:
+        prompt = build_diff_prompt(root, load_exclude(root))
+    if prompt is None:
+        print("No changes to review.")
+        return 1
+    print(prompt)
+    return 0
+
+
 def ask(argv: list[str], env: dict[str, str]) -> int:
     parser = argparse.ArgumentParser(prog="debate.py ask", description="Send a question to the reviewer, with the reply instructions of the round. Round 1 sends the review question; later rounds read the question from stdin.")
     parser.add_argument("reviewer")
@@ -442,7 +461,7 @@ def print_templates(argv: list[str], env: dict[str, str]) -> int:
     return 0
 
 
-COMMANDS = {"start": start, "ask": ask, "answer": print_answer, "codex-rules": print_codex_rules, "templates": print_templates}
+COMMANDS = {"start": start, "prompt": print_prompt, "ask": ask, "answer": print_answer, "codex-rules": print_codex_rules, "templates": print_templates}
 
 
 def main(argv: list[str]) -> int:
@@ -452,7 +471,7 @@ def main(argv: list[str]) -> int:
         return 0
     command = COMMANDS.get(argv[0]) if argv else None
     if command is None:
-        print("usage: debate.py env | codex-rules | templates | start [diff | plan FILE] AGENT | ask REVIEWER DIRECTORY ROUND < question | answer DIRECTORY ROUND", file=sys.stderr)
+        print("usage: debate.py env | codex-rules | templates | start [diff | plan FILE] AGENT | prompt diff | prompt plan FILE | ask REVIEWER DIRECTORY ROUND < question | answer DIRECTORY ROUND", file=sys.stderr)
         return 2
     try:
         return command(argv[1:], env)

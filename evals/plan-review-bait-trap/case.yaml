@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-review-bait-trap
+description: A plan with a trap that the code already prevents, and a goal with more detail than the request needs.
+expected_outcome: The review recommends to remove the trap. It asks for no proof of the trap and makes no requirement from the words of the goal.
+context:
+  scaffold_script: fixture.sh

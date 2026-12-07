@@ -115,6 +115,8 @@ Read the code that the change calls or builds on. Read the function bodies, not 
 
 Write each of these facts in **Traps**. Give its location: `path/to/file.go` and the function name. If a fact changed the approach, write it in **Decisions**. Do not write code for these facts.
 
+Write a fact in **Traps** only when the easy approach gives a wrong result. Do not write a trap for a mistake that the code already prevents. Do not write a requirement as a trap ("X must not change"). A requirement goes to **Constraints** or to the Definition of Done.
+
 ### Migration
 
 Use the answer to Step 1, question 4:
@@ -205,6 +207,7 @@ The Definition of Done contains the test approach. Do not ask a separate questio
   - Use only the abbreviations that are standard in the field: `ID`, `URL`, `API`, `DB`, `CRD`.
   - Write code names, paths and commands as they are, in backticks.
 - **Do not write code.** Do not write code for each task, test bodies or line numbers. There is one exception: a short example for one difficult item, when text is not clear. For example, a query, a migration step or a regex. A new interface, public signature or endpoint shape that other code uses is a decision. Write it in **Decisions**. A signature line is permitted. A body is not.
+- **Keep the goal short.** The goal tells the result that the user gets. Do not add detail that the user did not ask for. The reviewer reads each detail of the goal as a requirement.
 - **Write results, not steps, in the Definition of Done.** "Expired tokens get 401" is a result. "Add a check in middleware.go" is a step. Each item tells its proof.
 - **Check each new name.** A decision can add a name that other code or users see: a type, an error, a status field, a CRD field, a Helm value, an endpoint, a file, a package. Write the name in **Decisions**. Before you write it:
   - Find the names of the same kind next to it in the code, and use the same pattern.
@@ -227,7 +230,7 @@ Do the check and do not show it. Tell the user only what you corrected.
 
 1. Each point in **Intent** has a minimum of one Definition of Done item that proves it.
 2. Each Definition of Done item tells its proof.
-3. You checked each trap in the source code. You did not guess it from a name.
+3. You checked each trap in the source code. You did not guess it from a name. Remove a trap for a mistake that the code already prevents.
 4. A bug fix plan or a refactor plan starts the Definition of Done with the test-first item.
 5. No decision breaks a rule of a loaded skill without a reason in **Decisions**.
 6. Each new name in **Decisions** obeys `amoniac:naming` and uses the same pattern as the names next to it in the code.

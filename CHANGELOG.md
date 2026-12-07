@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - `amoniac:plan`: each fact needs a source. The Wrap-up has a box for `/amoniac:review` of the diff before `/amoniac:complete-plan`.
 - `/amoniac:review-pr` prepares the review of a GitHub pull request with the user. The user agrees on each finding and on the full text. The skill gives the `gh pr review` command, and the user runs it.
 - `block-gh-writes.py` blocks the `gh` commands that publish or change data on GitHub: `gh pr` and `gh issue` subcommands other than `view`, `diff`, `checks`, `list` and `status`, `gh api` with a method other than `GET` or with fields, and GraphQL mutations.
+- `debate.py prompt diff` and `debate.py prompt plan FILE` print the review prompt and start no reviewer. The eval cases in `evals/` use this command.
 - `block-file-writes.py` blocks `make -n`, `--dry-run`, `--just-print` and `--recon`, because make still runs recipe lines with `$(MAKE)` or a `+` prefix.
 
 ### Changed
@@ -23,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - The diff reviewer gets the `git diff` command and the list of new files, not the text of the diff. A large diff made the prompt larger than the Read limit.
 - The reviewer pane opens in the herdr space of the author when the author has only the `herdr.space` label.
 - The claude reviewer starts without `--add-dir`, so no trust dialog stops it.
+- `amoniac:principles`: rule 1 tells to copy a trivial helper, and to take a maintained library for a feature with logic and tests of its own.
+- `amoniac:plan`: a trap is only a fact where the easy approach gives a wrong result. The goal has no detail that the user did not ask for.
+- The plan review reports a trap, a Definition of Done item or a detail of the goal that the request does not need. It does not ask for a proof of each trap, or for a test for a mistake that the change cannot make.
 
 ### Removed
 
