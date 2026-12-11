@@ -4,7 +4,8 @@ import subprocess
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "allow-debate-commands.py")
 ROOT = "/plugins/amoniac"
-SCRIPT = f'python3 "{ROOT}/skills/review/scripts/debate.py"'
+SCRIPT = "amoniac-agent-cli review"
+OLD_SCRIPT = f'python3 "{ROOT}/skills/review/scripts/debate.py"'
 DIRECTORY = "/run/user/1000/amoniac/t7/20261112-220531-8vkj7jqe"
 
 ALLOW = "allow"
@@ -17,8 +18,17 @@ CASES = [
     (ALLOW, "start a diff", f"{SCRIPT} start diff codex"),
     (ALLOW, "start a plan", f"{SCRIPT} start plan docs/plans/2026-11-12-x.md claude"),
     (ALLOW, "answer", f"{SCRIPT} answer {DIRECTORY} 2"),
-    (ALLOW, "answer, script path without quotes", f"python3 {ROOT}/skills/review/scripts/debate.py answer {DIRECTORY} 1"),
+    (ALLOW, "close", f"{SCRIPT} close t21"),
+    (NONE, "close chained", f"{SCRIPT} close t21; rm x"),
+    (NONE, "close of two terminals", f"{SCRIPT} close t21 t22"),
+    (NONE, "old debate.py env", f"{OLD_SCRIPT} env"),
+    (NONE, "old debate.py answer", f"{OLD_SCRIPT} answer {DIRECTORY} 2"),
+    (NONE, "old debate.py answer, script path without quotes", f"python3 {ROOT}/skills/review/scripts/debate.py answer {DIRECTORY} 1"),
+    (NONE, "old debate.py ask with one quoted heredoc", f"{OLD_SCRIPT} ask t21 {DIRECTORY} 2 <<'QUESTION'\n{QUESTION}\nQUESTION"),
     (NONE, "debate.py in the old scripts directory", f'python3 "{ROOT}/scripts/debate.py" answer {DIRECTORY} 1'),
+    (NONE, "absolute path to the binary", f"/usr/local/bin/{SCRIPT} env"),
+    (NONE, "relative path to the binary", f"./{SCRIPT} answer {DIRECTORY} 2"),
+    (NONE, "other review subcommand", f"{SCRIPT} prompt diff"),
     (ALLOW, "ask with one quoted heredoc", f"{SCRIPT} ask t21 {DIRECTORY} 2 <<'QUESTION'\n{QUESTION}\nQUESTION"),
     (ALLOW, "ask with a final newline", f"{SCRIPT} ask t21 {DIRECTORY} 2 <<'QUESTION'\n{QUESTION}\nQUESTION\n"),
     (ALLOW, "hc wait", "hc wait --children any --json --timeout 1800"),
@@ -60,7 +70,7 @@ def verdict(command, env):
 env = {**os.environ, "CLAUDE_PLUGIN_ROOT": ROOT}
 cases = [(expected, label, command, env) for expected, label, command in CASES]
 no_root = {key: value for key, value in os.environ.items() if key != "CLAUDE_PLUGIN_ROOT"}
-cases.append((NONE, "no plugin root in the environment", f"{SCRIPT} env", no_root))
+cases.append((ALLOW, "no plugin root in the environment", f"{SCRIPT} env", no_root))
 
 failures = 0
 for expected, label, command, case_env in cases:

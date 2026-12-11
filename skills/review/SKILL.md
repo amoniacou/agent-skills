@@ -1,25 +1,24 @@
 ---
 name: review
 description: Review the uncommitted diff, or a plan, in herdr with two reviewers in sequence, claude and codex. For each reviewer - a debate, approval of the findings by the user, the fix, and a fix check by the same reviewer
-argument-hint: "[diff | plan <file>] [claude | codex] | codex-rules | templates"
+argument-hint: "[diff | plan <file>] [claude | codex] | codex-rules"
 ---
 
 # Review
 
 Each reviewer, `claude` or `codex`, runs in a new pane beside this session, in herdr. This session argues with it about each wrong finding. The user approves the findings. This session fixes the approved findings, and the same reviewer checks the fix.
 
-Paths in this skill are relative to the directory of this SKILL.md. In commands, use the absolute path. `DEBATE` is the absolute path of `scripts/debate.py`.
+The commands of this skill run the program `amoniac-agent-cli`. If the shell does not find it (exit 127, `command not found`), tell the user to download the archive for the system from https://github.com/amoniacou/amoniac-agent-cli/releases and to put `amoniac-agent-cli` in a directory on `PATH`. Stop.
 
 The arguments are: $ARGUMENTS
 
-## Modes for setup-review
+## Mode for setup-review
 
-- If the arguments are `codex-rules`, run `python3 "DEBATE" codex-rules`. Show the output and the exit code. Stop.
-- If the arguments are `templates`, run `python3 "DEBATE" templates`. Show the output and the exit code. Stop.
+If the arguments are `codex-rules`, run `amoniac-agent-cli review codex-rules`. Show the output and the exit code. Stop.
 
 ## Select the reviewers
 
-Run `python3 "DEBATE" env`. If it prints `none`, tell the user that the review needs herdr. Stop.
+Run `amoniac-agent-cli review env`. If it prints `none`, tell the user that the review needs herdr. Stop.
 
 `SUBJECT` is the arguments without the agent: `diff`, or `plan PLAN_FILE`. With no subject, `SUBJECT` is `diff`.
 
@@ -31,15 +30,14 @@ Run `python3 "DEBATE" env`. If it prints `none`, tell the user that the review n
 Run:
 
 ```bash
-python3 "DEBATE" start SUBJECT AGENT
+amoniac-agent-cli review start SUBJECT AGENT
 ```
 
-The script checks the conditions, saves the prompt, starts the reviewer and sends round 1. Then it prints the steps of the cycle.
+The command checks the conditions, saves the prompt, and starts the reviewer with round 1 as its task. Then it prints the steps of the cycle.
 
 | exit | do |
 |---|---|
 | 0 | do the printed steps |
-| 4 | do the printed steps, from Step 0 |
 | 1 | tell the user that there are no changes to review; go to the next reviewer |
 | 2 | show the lines that start with `debate:`; stop |
 | 3 | tell the user that the review needs herdr; stop |

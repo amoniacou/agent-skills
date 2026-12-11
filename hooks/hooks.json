@@ -103,6 +103,11 @@
             "type": "command",
             "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/required-skills.py",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "amoniac-agent-cli version --require v0.0.0 2>/dev/null || echo 'The amoniac plugin needs amoniac-agent-cli v0.0.0 or newer. The shell does not find it, or it is older. /amoniac:review, /amoniac:setup-review and /amoniac:complete-plan do not work without it. Tell the user to download the archive for the system from https://github.com/amoniacou/amoniac-agent-cli/releases and to put amoniac-agent-cli in a directory on PATH.'",
+            "timeout": 10
           }
         ]
       }

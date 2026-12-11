@@ -187,7 +187,7 @@ The Definition of Done contains the test approach. Do not ask a separate questio
 - [ ] the linter passes: `<project linter>`
 - [ ] README.md and CLAUDE.md show the new behavior or patterns, if they changed
 - [ ] `/amoniac:review` of the diff is done, and the approved findings are fixed
-- After all boxes: run `/amoniac:complete-plan`. It keeps the title, Goal and Decisions in `docs/plans/completed/`. The user deletes the plan with `! rm`.
+- After all boxes: run `/amoniac:complete-plan`. It keeps the title, Goal and Decisions in `docs/plans/completed/` and deletes the plan.
 
 ## Post-Completion
 

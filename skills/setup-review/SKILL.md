@@ -1,22 +1,15 @@
 ---
 name: setup-review
-description: Prepare /amoniac:review in herdr - install the two reviewer templates of herdr-core, and let codex send its notice from its sandbox
+description: Prepare /amoniac:review in herdr - let codex send its notice from its sandbox
 ---
 
 # Set up the review debate
 
-`/amoniac:review` starts each reviewer from a herdr-core template: `amoniac-review-claude` or `amoniac-review-codex` in `~/.config/herdr-core/templates/`. A codex reviewer replies with `hc send`, and the sandbox of codex refuses the socket of `hc`. A rule in `~/.codex/rules/default.rules` lets only this command run outside the sandbox.
+A codex reviewer of `/amoniac:review` replies with `hc send`, and the sandbox of codex refuses the socket of `hc`. A rule in `~/.codex/rules/default.rules` lets only this command run outside the sandbox.
 
-Do the two parts. Ask before each write. Never remove or change other lines or files of the user.
+Ask before the write. Never remove or change other lines or files of the user.
 
-## Part 1: the templates
-
-1. Get the templates: use the `amoniac:review` skill with the argument `templates`. On exit 2, show the `debate:` line. Stop.
-2. The output has one block for each template. The block starts with the line `=== PATH (STATE)`. The text of the template follows, up to the next `===` line or the end.
-3. For each block with the state `same`, do nothing.
-4. For each block with the state `missing` or `different`, show the path and the state. For `different`, show the difference to the file that is there now. Ask with AskUserQuestion if you can write the template. If the user agrees, write the text of the block to PATH. Create the folder if it is missing.
-
-## Part 2: the codex rule
+## The codex rule
 
 1. Get the two rule lines: use the `amoniac:review` skill with the argument `codex-rules`.
 

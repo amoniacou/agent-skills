@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
 import json
-import os
 import re
 import sys
 
 from bash_hook import decide
 
+PREFIX = "amoniac-agent-cli review "
 METACHARACTERS = re.compile(r"[;&|<>$`\n\r]")
 DIRECTORY = r"[A-Za-z0-9/._-]+"
 ADDRESS = r"[a-z0-9/_-]+"
 
 ANSWER = re.compile(rf"answer {DIRECTORY} [0-9]+")
+CLOSE = re.compile(rf"close {ADDRESS}")
 ASK = re.compile(rf"ask {ADDRESS} {DIRECTORY} [0-9]+ <<'([A-Za-z_][A-Za-z0-9_]*)'")
 HC_WAIT = re.compile(r"hc wait --children any --json --timeout [0-9]+")
 HC_READ = re.compile(rf"hc read {ADDRESS}(?: --lines [0-9]+)?")
-
-
-def strip_script(command: str, root: str) -> str | None:
-    script = f"{root}/skills/review/scripts/debate.py"
-    for prefix in (f'python3 "{script}" ', f"python3 {script} "):
-        if command.startswith(prefix):
-            return command[len(prefix):]
-    return None
 
 
 def is_quoted_heredoc(rest: str) -> bool:
@@ -39,7 +32,7 @@ def is_debate_command(rest: str) -> bool:
         return is_quoted_heredoc(rest)
     if METACHARACTERS.search(rest):
         return False
-    return rest == "env" or rest.startswith("start ") or bool(ANSWER.fullmatch(rest))
+    return rest == "env" or rest.startswith("start ") or bool(ANSWER.fullmatch(rest) or CLOSE.fullmatch(rest))
 
 
 def main() -> None:
@@ -49,13 +42,11 @@ def main() -> None:
         sys.exit(0)
 
     command = ((payload.get("tool_input") or {}).get("command") or "").rstrip("\n")
-    root = os.environ.get("CLAUDE_PLUGIN_ROOT")
-    if not command or not root:
+    if not command:
         sys.exit(0)
 
-    rest = strip_script(command, root)
-    if rest is not None and is_debate_command(rest):
-        decide("allow", "amoniac review debate: a command of the debate script")
+    if command.startswith(PREFIX) and is_debate_command(command[len(PREFIX):]):
+        decide("allow", "amoniac review debate: a command of amoniac-agent-cli review")
     if HC_WAIT.fullmatch(command):
         decide("allow", "amoniac review debate: wait for the reviewer")
     if HC_READ.fullmatch(command):
