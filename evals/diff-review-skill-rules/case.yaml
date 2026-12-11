@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diff-review-skill-rules
+description: A Go diff that adds CheckDigests next to the existing Validate, which breaks the one-verb rule of amoniac:naming, and adds a correct error type. Without the skill, the reviewer does not report the verb.
+expected_outcome: The review reports that CheckDigests uses a different verb than Validate. It does not ask to rename MissingDigestError.
+context:
+  scaffold_script: fixture.sh

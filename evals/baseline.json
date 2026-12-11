@@ -1,0 +1,71 @@
+{
+  "judge_model": "sonnet",
+  "cases": {
+    "diff-review-skill-rules": {
+      "with": {
+        "runs": 3,
+        "score": {
+          "mean": 1,
+          "stddev": 0
+        },
+        "turns": 15,
+        "cost_usd": 0.192,
+        "seconds": 19.333,
+        "graders": {
+          "format": 1,
+          "keeps-error-name": 1,
+          "one-verb": 1
+        }
+      },
+      "without": {
+        "runs": 3,
+        "score": {
+          "mean": 0.667,
+          "stddev": 0
+        },
+        "turns": 7.667,
+        "cost_usd": 0.118,
+        "seconds": 18.333,
+        "graders": {
+          "format": 1,
+          "keeps-error-name": 1,
+          "one-verb": 0
+        }
+      }
+    },
+    "plan-review-bait-trap": {
+      "with": {
+        "runs": 3,
+        "score": {
+          "mean": 0.867,
+          "stddev": 0.115
+        },
+        "turns": 20.667,
+        "cost_usd": 0.291,
+        "seconds": 46.333,
+        "graders": {
+          "format": 1,
+          "goal-detail": 0.333,
+          "no-proof-for-trap": 1,
+          "removes-trap": 1
+        }
+      },
+      "without": {
+        "runs": 3,
+        "score": {
+          "mean": 0.933,
+          "stddev": 0.115
+        },
+        "turns": 13.333,
+        "cost_usd": 0.245,
+        "seconds": 50.667,
+        "graders": {
+          "format": 1,
+          "goal-detail": 0.667,
+          "no-proof-for-trap": 1,
+          "removes-trap": 1
+        }
+      }
+    }
+  }
+}
